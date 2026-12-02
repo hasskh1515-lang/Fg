@@ -1,0 +1,17 @@
+      - name: Extract Shifa2 project
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ZIP_FILE="Shifa2-Professional-Offline-3.0.2-AUDITED.zip"
+
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "ERROR: Project ZIP not found"
+            exit 1
+          fi
+
+          mkdir -p extracted
+          unzip -o "$ZIP_FILE" -d extracted
+
+          echo "Extracted project files:"
+          find extracted -maxdepth 4 -type f | head -100
